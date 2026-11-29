@@ -30,5 +30,6 @@ swap and every T.4/T.6 row is shifted 8 px with its last byte lost. We define th
 full T.38 session and compares the pages pixel by pixel (`--g4`, `--1d`, `--2d`, `--t6`, `--noecm`, `--log`).
 
 ## Licences
-libspandsp.dll is LGPL-2.1 (ship it as a separate, replaceable DLL, with source). libtiff (libtiff licence)
+FaxRouter's own code is MIT (see `/LICENSE`). That does not cover libspandsp.dll: it is built from
+upstream SpanDSP and is LGPL-2.1 (ship it as a separate, replaceable DLL, with source). libtiff (libtiff licence)
 and libjpeg-turbo (IJG/BSD-3) are linked into it and need their notices shipped too.
