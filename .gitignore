@@ -10,5 +10,3 @@ obj/
 .vs/
 # Local Claude Code settings
 .claude/settings.local.json
-# Local research notes (not for publication)
-faxtalk-components.md

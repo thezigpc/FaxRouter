@@ -13,8 +13,8 @@ var original = TiffF.WriteTestDocument(txFile, Pages);
 Console.WriteLine($"Generated {txFile}: {Pages} pages, {TiffF.Width}x{TiffF.Rows} @ 204x98 dpi");
 if (args.Contains("--codec")) { CodecCheck.Run(original, TiffF.Width, TiffF.Rows); return 0; }
 
-using var sender = new T38Terminal(callingParty: true, localIdent: "+1 555 0100");
-using var receiver = new T38Terminal(callingParty: false, localIdent: "+1 555 0199");
+using var sender = new T38Terminal(callingParty: true, localIdent: "LOOPBACK TX");
+using var receiver = new T38Terminal(callingParty: false, localIdent: "LOOPBACK RX");
 if (args.Contains("--log")) { sender.SetLogLevel(0x0800 | 5); receiver.SetLogLevel(0x0800 | 5); }
 var sendFile = txFile;
 if (args.Contains("--g4") && Environment.GetEnvironmentVariable("TIFFCP") is { } cp && File.Exists(cp))
