@@ -32,6 +32,21 @@ internal static unsafe partial class Native
     [LibraryImport(Lib)] internal static partial nint t30_completion_code_to_str(int result);
     [LibraryImport(Lib)] internal static partial nint t30_get_logging_state(nint s);
 
+    [LibraryImport(Lib)] internal static partial nint t30_get_rx_ident(nint s);
+    [LibraryImport(Lib)] internal static partial void t38_set_t38_version(nint s, int version);
+    [LibraryImport(Lib)] internal static partial void t38_set_data_rate_management_method(nint s, int method);
+    [LibraryImport(Lib)] internal static partial void t38_set_max_datagram_size(nint s, int size);
+    [LibraryImport(Lib)] internal static partial void t38_set_fastest_image_data_rate(nint s, int rate);
+
+    // fax.h (audio fax)
+    [LibraryImport(Lib)] internal static partial nint fax_init(nint s, [MarshalAs(UnmanagedType.U1)] bool callingParty);
+    [LibraryImport(Lib)] internal static partial int fax_free(nint s);
+    [LibraryImport(Lib)] internal static partial int fax_rx(nint s, short* amp, int len);
+    [LibraryImport(Lib)] internal static partial int fax_rx_fillin(nint s, int len);
+    [LibraryImport(Lib)] internal static partial int fax_tx(nint s, short* amp, int maxLen);
+    [LibraryImport(Lib)] internal static partial void fax_set_transmit_on_idle(nint s, int transmitOnIdle);
+    [LibraryImport(Lib)] internal static partial nint fax_get_t30_state(nint s);
+
     // logging.h
     [LibraryImport(Lib)] internal static partial int span_log_set_level(nint s, int level);
 }
