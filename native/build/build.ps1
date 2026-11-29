@@ -5,14 +5,21 @@ $root = Resolve-Path "$PSScriptRoot\.."
 $out  = "$root\out"
 $gen  = @('-G', 'Visual Studio 17 2022', '-A', 'x64')
 
-function Invoke-CMake { & cmake @args; if ($LASTEXITCODE) { throw "cmake $args failed" } }
+# Native tools write warnings to stderr. Under Windows PowerShell 5.1 with ErrorActionPreference=Stop, redirected
+# stderr becomes a terminating error, so run them with Continue, pass their output through, and check exit codes.
+function Invoke-Native([string]$exe) {
+  $ErrorActionPreference = 'Continue'
+  & $exe @args 2>&1 | ForEach-Object { "$_" }
+  if ($LASTEXITCODE) { throw "$exe $args failed ($LASTEXITCODE)" }
+}
+function Invoke-CMake { Invoke-Native cmake @args }
 
 # Pinned sources (cloned next to this folder)
 $pins = @{ spandsp = '8f1e1646bdec99eac5fd2cd92c35563f736b9b89'; libtiff = 'v4.7.2'; 'libjpeg-turbo' = '3.2.1' }
 $urls = @{ spandsp = 'https://github.com/freeswitch/spandsp.git'; libtiff = 'https://gitlab.com/libtiff/libtiff.git'; 'libjpeg-turbo' = 'https://github.com/libjpeg-turbo/libjpeg-turbo.git' }
 foreach ($n in $pins.Keys) {
-  if (-not (Test-Path "$root\$n")) { git clone -q $urls[$n] "$root\$n" }
-  git -C "$root\$n" -c advice.detachedHead=false checkout -q $pins[$n]
+  if (-not (Test-Path "$root\$n")) { Invoke-Native git clone -q $urls[$n] "$root\$n" }
+  Invoke-Native git -C "$root\$n" -c advice.detachedHead=false checkout -q $pins[$n]
 }
 
 # libjpeg-turbo: static, no SIMD (avoids a NASM dependency; fax JPEG use is rare)
