@@ -49,6 +49,40 @@ internal static unsafe partial class Native
 
     // logging.h
     [LibraryImport(Lib)] internal static partial int span_log_set_level(nint s, int level);
+
+    // t30.h: bare T.30 engine whose modems are supplied by the caller (e.g. a Class 1 modem)
+    [LibraryImport(Lib)] internal static partial nint t30_init(nint s, [MarshalAs(UnmanagedType.U1)] bool callingParty,
+        delegate* unmanaged[Cdecl]<nint, int, int, int, int, void> setRxType, nint setRxTypeUserData,
+        delegate* unmanaged[Cdecl]<nint, int, int, int, int, void> setTxType, nint setTxTypeUserData,
+        delegate* unmanaged[Cdecl]<nint, byte*, int, void> sendHdlc, nint sendHdlcUserData);
+    [LibraryImport(Lib)] internal static partial int t30_free(nint s);
+    [LibraryImport(Lib)] internal static partial void t30_terminate(nint s);
+    [LibraryImport(Lib)] internal static partial int t30_call_active(nint s);
+    [LibraryImport(Lib)] internal static partial void t30_front_end_status(nint s, int status);
+    [LibraryImport(Lib)] internal static partial int t30_non_ecm_get(nint s, byte* buf, int maxLen);
+    [LibraryImport(Lib)] internal static partial void t30_non_ecm_put(nint s, byte* buf, int len);
+    [LibraryImport(Lib)] internal static partial void t30_non_ecm_put_bit(nint s, int bit);
+    [LibraryImport(Lib)] internal static partial void t30_hdlc_accept(nint s, byte* msg, int len, int ok);
+    [LibraryImport(Lib)] internal static partial void t30_timer_update(nint s, int samples);
+    [LibraryImport(Lib)] internal static partial int t30_set_supported_modems(nint s, int supportedModems);
+
+    // t31.h / at_interpreter.h: spandsp's soft modem (AT command interpreter + audio fax modems)
+    [LibraryImport(Lib)] internal static partial nint t31_init(nint s,
+        delegate* unmanaged[Cdecl]<nint, byte*, nuint, int> atTx, nint atTxUserData,
+        delegate* unmanaged[Cdecl]<nint, nint, int, nint, int> modemControl, nint modemControlUserData,
+        nint txT38Packet, nint txT38PacketUserData);
+    [LibraryImport(Lib)] internal static partial int t31_free(nint s);
+    [LibraryImport(Lib)] internal static partial int t31_at_rx(nint s, byte* t, int len);
+    [LibraryImport(Lib)] internal static partial int t31_at_rx_free_space(nint s);
+    [LibraryImport(Lib)] internal static partial int t31_rx(nint s, short* amp, int len);
+    [LibraryImport(Lib)] internal static partial int t31_rx_fillin(nint s, int len);
+    [LibraryImport(Lib)] internal static partial int t31_tx(nint s, short* amp, int maxLen);
+    [LibraryImport(Lib)] internal static partial void t31_call_event(nint s, int evt);
+    [LibraryImport(Lib)] internal static partial void t31_set_transmit_on_idle(nint s, [MarshalAs(UnmanagedType.U1)] bool transmitOnIdle);
+    [LibraryImport(Lib)] internal static partial nint t31_get_at_state(nint s);
+    [LibraryImport(Lib)] internal static partial nint t31_get_logging_state(nint s);
+    [LibraryImport(Lib)] internal static partial void at_reset_call_info(nint s);
+    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] internal static partial void at_set_call_info(nint s, string id, string? value);
 }
 
 /// <summary>Mirror of t30_stats_t (23 ints), with spare room in case a later spandsp appends fields.</summary>

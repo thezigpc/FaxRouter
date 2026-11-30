@@ -32,8 +32,8 @@ fax machine on the HT813 FXS port, test numbers **555-0100** (relay side) / **55
 
 FaxRouter configuration:
 - [ ] `Listen` = 192.0.2.10:5060, `AdvertisedAddress` = 192.0.2.10
-- [ ] Peer for the HT813: `new FaxPeer("ht813", IPAddress.Parse("192.0.2.20"), 5062)`
-      (outbound calls go to the HT813 line side on port 5062)
+- [ ] Peer for the HT813: `new FaxPeer("ht813", IPAddress.Parse("192.0.2.20"), 5060)`
+      (outbound calls go to the FXS port's Local SIP Port: 5060 by default; the FXO port defaults to 5062)
 - [ ] `EnableT38 = true`, `T38ReinviteAfter` = e.g. 4 s (the HT813 normally re-INVITEs first)
 - [ ] Media port range open in the host firewall (UDP), as is SIP 5060/UDP from the HT813 only
 
@@ -43,9 +43,9 @@ HT813 web UI (FXS port profile):
 - [ ] Fax Mode: **T.38**
 - [ ] Re-INVITE upon fax tone detected: **Yes**
 - [ ] Preferred vocoders: **PCMU, PCMA** (nothing else)
-- [ ] Number of rings before answer: **2**
+- [ ] SIP Registration: **No**
 - [ ] Allow incoming SIP messages from SIP proxy only: **No** (FaxRouter is not a registrar)
-- [ ] SIP local port of the FXS line as used by the peer entry (5062 in this example)
+- [ ] Local SIP Port of the FXS profile as used by the peer entry (5060, the FXS default)
 
 Tests (record result, pages, duration, and whether T.38 was used):
 - [ ] Inbound: send a 2+ page fax from the fax machine → FaxRouter receives it; check the TIFF,
