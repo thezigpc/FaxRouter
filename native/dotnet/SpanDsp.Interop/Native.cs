@@ -7,6 +7,9 @@ internal static unsafe partial class Native
 {
     private const string Lib = "libspandsp";
 
+    // logging.h — process-wide handler used by every logging state that has none of its own
+    [LibraryImport(Lib)] internal static partial void span_set_message_handler(delegate* unmanaged[Cdecl]<nint, int, byte*, void> func, nint userData);
+
     // t38_terminal.h
     [LibraryImport(Lib)] internal static partial nint t38_terminal_init(nint s, [MarshalAs(UnmanagedType.U1)] bool callingParty,
         delegate* unmanaged[Cdecl]<nint, nint, byte*, int, int, int> txPacketHandler, nint txPacketUserData);

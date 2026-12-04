@@ -44,7 +44,11 @@ public sealed unsafe class T38Terminal : FaxSession
     public override void SetLogLevel(int level)
     {
         base.SetLogLevel(level);
-        Native.span_log_set_level(Native.t38_core_get_logging_state(Core), level);
+        Native.span_log_set_level(Native.t38_terminal_get_logging_state(State), level);
+        // The T.38 core logs every packet at "flow": only switch it on above that (debug levels),
+        // or a one-page fax produces thousands of lines.
+        if ((level & 0x0F) > SpanLog.Flow)
+            Native.span_log_set_level(Native.t38_core_get_logging_state(Core), level);
     }
 
     /// <summary>Feed one received IFP packet (already stripped of UDPTL framing).</summary>
